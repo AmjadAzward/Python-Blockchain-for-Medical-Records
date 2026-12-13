@@ -1,0 +1,4 @@
+{
+  "buildCommand": "cp 'Block Chains/medical_chain.json' public/chain.json",
+  "outputDirectory": "public"
+}

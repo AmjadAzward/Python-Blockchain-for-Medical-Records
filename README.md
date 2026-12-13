@@ -1,51 +1,44 @@
-# 🧬 Python Blockchain for Medical Records
+<div align="center">
 
-A simple but powerful blockchain simulation in Python to demonstrate how medical records can be securely stored and tracked using blockchain principles. This project includes custom blocks, proof-of-work mining, and transaction logging for healthcare use cases.
+![MedicalChain — A Python blockchain for medical records](assets/banner.svg)
 
----
+[![Live on Vercel](https://img.shields.io/badge/Live_demo-Vercel-15152d?style=for-the-badge&logo=vercel)](https://python-blockchain-for-medical-recor.vercel.app)
+[![Python](https://img.shields.io/badge/Python-3.7%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+![Proof of work](https://img.shields.io/badge/Proof_of_work-SHA--256-6348d8?style=for-the-badge)
+![Storage](https://img.shields.io/badge/Storage-JSON-008a82?style=for-the-badge)
 
-## 📦 Features
+**Explore a three-block chain and see how changing one fictional test result breaks hash verification.**
 
-- Wallet balance tracking for users (patients, doctors, miners)
-- Transaction validation to prevent overspending
-- Proof-of-Work mining with adjustable difficulty
-- Mining rewards to incentivize miners
-- Limit on transactions per block for realistic block size
-- Human-readable timestamps in blocks
-- Save and load blockchain state from JSON file
+[Open the live explorer](https://python-blockchain-for-medical-recor.vercel.app) · [Run locally](#run-locally)
 
----
+</div>
 
-## 🧑‍⚕️ Sample Use Case: MedicalChain
+## Try the demo
 
-- Doctors can add health records to the blockchain
-- Each record is securely timestamped and immutable
-- Patients can trace their history block by block
-- Hospitals receive block rewards for mining new blocks
+Select **Block 1**, then **Simulate tampering**. The browser changes the blood test result and recalculates the block’s SHA-256 hash. It no longer matches the stored hash. Choose **Restore record** to verify the chain again.
 
----
+[![MedicalChain explorer showing two sample transactions, linked hashes and the mining nonce](assets/preview.png)](https://python-blockchain-for-medical-recor.vercel.app)
 
-## 🚀 Getting Started
+## How it works
 
-### 🔧 Requirements
+The Python script queues sample transactions, tracks wallet balances and mines blocks by searching for hashes that start with three zeros. Each block references the previous block’s hash. The script saves the blocks to JSON and reloads them.
 
-- Python 3.7 or higher
-- No external libraries required (uses only built-in modules)
+The Vercel explorer reads the repository’s sample JSON. All edits stay in the browser tab.
 
-## 📚 Learning Objectives
+> [!IMPORTANT]
+> The records are public and stored in plain text. Use fictional data only.
 
-This project helps you:
+## Run locally
 
-- Understand core blockchain concepts: blocks, hashes, mining, and validation  
-- Simulate a healthcare use case using blockchain for secure record keeping  
-- Gain insight into how transparency and immutability can improve trust  
+From the repository root, run the simulation with Python 3.7 or newer. It uses only the standard library and writes `medical_chain.json` in the current directory.
 
----
+```sh
+python3 "Block Chains/MedicalChain-style.py"
+```
 
-## 🛠️ Future Enhancements
+To serve the same sample as the live explorer, run the following commands and open [localhost:8000](http://localhost:8000).
 
-- [ ] Flask API to interact with the blockchain via HTTP  
-- [ ] Web front-end for doctors and patients  
-- [ ] Encryption of sensitive health data  
-- [ ] Smart contract simulation  
-
+```sh
+cp "Block Chains/medical_chain.json" public/chain.json
+python3 -m http.server 8000 --directory public
+```

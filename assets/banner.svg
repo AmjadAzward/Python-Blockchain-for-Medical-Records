@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 216" width="1080" height="216">
+<defs>
+<linearGradient id="g" x2="1" y2=".3"><stop stop-color="#201951"/><stop offset=".65" stop-color="#5042ce"/><stop offset="1" stop-color="#147d97"/></linearGradient>
+<g id="block"><path d="M0 -43 39 -21V21L0 43 -39 21V-21Z" fill="#31278b" stroke="#85f8dc" stroke-width="3"/><path d="M-39 -21 0 0 39 -21M0 0V43" fill="none" stroke="#85f8dc" stroke-width="3"/></g>
+</defs>
+<rect width="1080" height="216" rx="24" fill="url(#g)"/>
+<g font-family="Arial,sans-serif"><text x="54" y="108" font-size="70" font-weight="bold" fill="white">MedicalChain</text>
+<text x="58" y="155" font-size="26" fill="#a3ffea">A Python blockchain for medical records</text></g>
+<path d="M707 108H990" stroke="#85f8dc" stroke-width="5"/>
+<use href="#block" x="715" y="108"/><use href="#block" x="975" y="108"/>
+<rect x="788" y="51" width="114" height="114" rx="28" fill="#624ce7" stroke="#b6aaff" stroke-width="3"/>
+<path d="M845 74v68M811 108h68" stroke="white" stroke-width="22"/>
+<circle cx="845" cy="108" r="11" fill="#22d8bc"/>
+</svg>
